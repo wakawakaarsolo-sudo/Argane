@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARGAN Cosmetic — Pure Argan Oil &amp; Natural Cosmetics</title>
+<meta name="description" content="ARGAN Cosmetic produces and delivers pure cold-pressed argan oil and natural cosmetics. Wholesale and retail orders.">
+<meta name="theme-color" content="#FBF8F1">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+
+<style>
+*{box-sizing:border-box}
+:root{
+  --gold:#C89B3C;
+  --gold-2:#E9C97A;
+  --gold-dark:#A87A22;
+  --green:#734B0E;        /* changed */
+  --green-2:#4A7050;      /* kept */
+  --cream:#FBF8F1;
+  --sand:#EFE6D3;
+  --brown:#8B5E34;
+  --ink:#2A2A26;
+  --muted:#6B6B62;
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink);background:var(--cream);line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%}
+a{color:var(--green)}
+
+/* ---------- HEADER ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(251,248,241,.97);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--sand);
+}
+.bar{
+  max-width:1120px;margin:0 auto;padding:14px 20px 8px;
+  display:flex;align-items:center;justify-content:center;
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--green)}
+.brand .logo{width:34px;height:40px;flex:0 0 auto;object-fit:contain}
+.brand b{font-family:Georgia,"Times New Roman",serif;font-size:19px;letter-spacing:2px;display:block;line-height:1.1;font-weight:400}
+.brand small{font-size:9px;letter-spacing:3.5px;color:var(--brown);text-transform:uppercase}
+
+.navwrap{
+  border-top:1px solid var(--sand);
+  padding:7px 20px 9px;
+  display:flex;justify-content:center;
+}
+nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+nav button{
+  font:inherit;font-size:12px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;
+  color:var(--green);background:none;border:0;padding:10px 16px;border-radius:999px;
+  cursor:pointer;transition:.2s;
+}
+nav button:hover{background:var(--sand)}
+nav button[aria-selected="true"]{background:var(--green);color:#fff}
+
+/* ---------- LAYOUT ---------- */
+main{max-width:1120px;margin:0 auto;padding:0 20px}
+.panel{display:none;padding:44px 0 64px;animation:fade .35s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(30px,4.6vw,50px);
+   line-height:1.12;color:var(--green);margin:0 0 18px}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(24px,3.2vw,34px);
+   color:var(--green);margin:0 0 12px}
+h3{font-size:16px;color:var(--green);margin:0 0 6px;letter-spacing:.3px}
+p{margin:0 0 14px}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;
+   color:var(--gold-dark);font-weight:700;margin:0 0 12px}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 30px;font-size:16.5px}
+.section-title{margin-top:56px}
+
+/* ---------- HERO ---------- */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero-art img{
+  width:100%;max-width:430px;height:auto;display:block;margin:0 auto;
+  filter:drop-shadow(0 18px 30px rgba(46,74,50,.16));
+}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+
+.btn{
+  display:inline-block;padding:13px 26px;border-radius:999px;
+  background:var(--green);color:#fff;text-decoration:none;border:1.5px solid var(--green);
+  font-size:12.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;
+  cursor:pointer;transition:.2s;font-family:inherit;
+}
+.btn:hover{background:var(--green-2);border-color:var(--green-2);transform:translateY(-2px)}
+.btn.alt{background:transparent;color:var(--green)}
+.btn.alt:hover{background:var(--green);color:#fff}
+
+/* ---------- STATS ---------- */
+.stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:18px;
+  margin-top:46px;background:#fff;border:1px solid var(--sand);
+  border-radius:18px;padding:28px 24px;
+}
+.stat{text-align:center}
+.stat b{display:block;font-family:Georgia,serif;font-size:30px;color:var(--green);line-height:1.1}
+.stat span{display:block;margin-top:6px;font-size:10.5px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted);font-weight:700}
+
+/* ---------- CARDS ---------- */
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.card{
+  background:#fff;border:1px solid var(--sand);border-radius:18px;padding:26px;
+  transition:transform .25s,box-shadow .25s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 32px -20px rgba(46,74,50,.5)}
+.card p{color:var(--muted);font-size:14.5px;margin:0}
+.card .ico{width:34px;height:34px;margin-bottom:12px;display:block}
+
+.product{text-align:center}
+.product img{
+  width:150px;height:150px;object-fit:contain;display:block;margin:0 auto 14px;
+  border-radius:12px;background:#fff;
+}
+.product h3{margin-bottom:4px}
+.product .tag{display:inline-block;margin-top:12px;font-size:10.5px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--gold-dark);font-weight:700}
+
+/* ---------- SPLIT / CHECKLIST ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center;margin-top:46px}
+.checklist{list-style:none;padding:0;margin:0}
+.checklist li{
+  position:relative;padding-left:32px;margin-bottom:13px;
+  color:#4A4A42;font-size:15px;
+}
+.checklist li::before{
+  content:"✓";position:absolute;left:0;top:1px;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--gold-2);color:#5B4310;
+  display:grid;place-items:center;font-size:11px;font-weight:700;
+}
+.checklist strong{color:var(--green)}
+
+/* ---------- STEPS ---------- */
+.step .num{
+  width:38px;height:38px;border-radius:50%;background:var(--gold);color:#fff;
+  display:grid;place-items:center;font-weight:700;font-size:15px;margin-bottom:14px;
+}
+.step h3{margin-bottom:6px}
+.step p{color:var(--muted);font-size:14.5px;margin:0}
+
+/* ---------- NOTE BOX ---------- */
+.note{
+  background:linear-gradient(135deg,#FBF8F1,#EFE6D3);
+  border:1px solid var(--sand);border-left:5px solid var(--gold);
+  border-radius:14px;padding:22px 24px;margin-top:28px;
+}
+.note p{margin:0;color:#4A4A42;font-size:15px}
+
+/* ---------- QUOTES ---------- */
+.quote{background:#fff;border:1px solid var(--sand);border-radius:18px;padding:26px}
+.quote .mark{font-family:Georgia,serif;font-size:38px;line-height:.6;color:var(--gold-2);display:block;margin-bottom:10px}
+.quote p{font-style:italic;color:#4A4A42;font-size:14.5px;margin:0}
+.quote .who{margin-top:14px;font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold-dark);font-weight:700}
+
+/* ---------- CTA BAND ---------- */
+.cta{
+  margin-top:52px;text-align:center;
+  background:linear-gradient(135deg,#EFE6D3,#FBF8F1);
+  border:1px solid var(--sand);border-radius:22px;padding:38px 26px;
+}
+.cta h2{margin-bottom:8px}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto 22px}
+
+/* ---------- FAQ ---------- */
+details{
+  background:#fff;border:1px solid var(--sand);border-radius:12px;
+  padding:15px 20px;margin-bottom:10px;
+}
+details summary{
+  cursor:pointer;font-weight:700;color:var(--green);font-size:14.5px;
+  list-style:none;
+}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";float:right;color:var(--gold-dark);font-weight:700}
+details[open] summary::after{content:"–"}
+details p{margin:12px 0 0;color:var(--muted);font-size:14.5px}
+
+/* ---------- CONTACT ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.info-list{list-style:none;padding:0;margin:0}
+.info-list li{
+  display:flex;gap:14px;align-items:flex-start;padding:16px 0;
+  border-bottom:1px solid var(--sand);
+}
+.info-list li:last-child{border-bottom:0}
+.info-list .ico{width:26px;height:26px;flex:0 0 auto;margin-top:2px}
+.info-list b{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);font-weight:700;margin-bottom:2px}
+.info-list a{font-size:16px;font-weight:600;color:var(--green);text-decoration:none}
+.info-list a:hover{color:var(--gold-dark)}
+.info-list span.plain{font-size:15px;color:#4A4A42}
+
+.field{margin-bottom:14px}
+.field label{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--muted);font-weight:700;margin-bottom:6px}
+.field input,.field textarea{
+  width:100%;padding:12px 14px;border:1px solid var(--sand);border-radius:10px;
+  font:inherit;font-size:14.5px;background:#fff;color:var(--ink);
+}
+.field textarea{resize:vertical;min-height:110px}
+.field input:focus,.field textarea:focus{
+  outline:2px solid var(--gold-2);outline-offset:1px;border-color:var(--gold);
+}
+
+/* ---------- FOOTER ---------- */
+footer{
+  background:#FFFFFF;
+  border-top:1px solid var(--sand);
+  color:var(--green);
+  padding:46px 20px 34px;
+  text-align:center;
+  font-size:13.5px;
+}
+footer .fbrand{
+  font-family:Georgia,serif;letter-spacing:3px;font-size:16px;
+  color:var(--green);margin-bottom:8px;
+}
+footer p{margin:0 0 10px;color:var(--muted)}
+footer a{color:var(--gold-dark);text-decoration:none;font-weight:600}
+footer a:hover{text-decoration:underline}
+footer .sep{opacity:.5;margin:0 8px;color:var(--brown)}
+footer .fline{
+  max-width:1120px;margin:22px auto 0;padding-top:18px;
+  border-top:1px solid var(--sand);
+  font-size:12.5px;color:var(--muted);opacity:.9;
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width:780px){
+  .hero,.contact-grid,.split{grid-template-columns:1fr}
+  .hero-art img{max-width:330px;margin:0 auto;order:-1}
+  nav button{padding:9px 11px;font-size:11px;letter-spacing:.8px}
+  .panel{padding:30px 0 50px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== SVG ICONS ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gOil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9C97A"/>
+      <stop offset="1" stop-color="#B07E1E"/>
+    </linearGradient>
+    <linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4A7050"/>
+      <stop offset="1" stop-color="#243B28"/>
+    </linearGradient>
+  </defs>
+
+  <symbol id="drop" viewBox="0 0 100 120">
+    <path d="M50 6S12 52 12 76a38 38 0 0 0 76 0C88 52 50 6 50 6z" fill="url(#gOil)"/>
+    <ellipse cx="36" cy="72" rx="7" ry="11" fill="#fff" opacity=".38" transform="rotate(-20 36 72)"/>
+  </symbol>
+
+  <symbol id="leaf" viewBox="0 0 48 48">
+    <path d="M24 44C10 36 6 22 24 4c18 18 14 32 0 40z" fill="url(#gGreen)"/>
+    <path d="M24 41V13" stroke="#E9C97A" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="ic-phone" viewBox="0 0 24 24">
+    <path d="M6.6 2h3l1.6 4-2 1.4a13 13 0 0 0 5.4 5.4l1.4-2 4 1.6v3a2 2 0 0 1-2.2 2A17.6 17.6 0 0 1 4.6 4.2 2 2 0 0 1 6.6 2z" fill="none" stroke="#734B0E" stroke-width="1.8" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="ic-mail" viewBox="0 0 24 24">
+    <rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="#734B0E" stroke-width="1.8"/>
+    <path d="M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="#734B0E" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="ic-box" viewBox="0 0 24 24">
+    <path d="M3 8l9-5 9 5v8l-9 5-9-5z" fill="none" stroke="#734B0E" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M3 8l9 5 9-5M12 13v8" fill="none" stroke="#734B0E" stroke-width="1.8" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="bar">
+    <a class="brand" href="#" data-tab="home" aria-label="ARGAN Cosmetic home">
+      <img class="logo" src="icon.png" alt="" width="34" height="40">
+      <span>
+        <b>ARGAN</b>
+        <small>Cosmetic</small>
+      </span>
+    </a>
+  </div>
+
+  <div class="navwrap">
+    <nav aria-label="Main navigation">
+      <button data-tab="home"     aria-selected="true">Home</button>
+      <button data-tab="about"    aria-selected="false">About</button>
+      <button data-tab="products" aria-selected="false">Products</button>
+      <button data-tab="process"  aria-selected="false">Production</button>
+      <button data-tab="contact"  aria-selected="false">Contact</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ 1. HOME ============ -->
+  <section id="home" class="panel active">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">100% Pure · Cold-Pressed</p>
+        <h1>Nature's liquid gold, from the argan tree to your skin.</h1>
+        <p class="lead">
+          ARGAN Cosmetic produces and delivers natural cosmetics built around one
+          exceptional ingredient: pure argan oil. Cold-pressed, unrefined and made
+          with respect for the tree, the land and your skin.
+        </p>
+        <div class="actions">
+          <button class="btn" data-tab="products">Discover our products</button>
+          <button class="btn alt" data-tab="process">How it's made</button>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <img src="tree.png" alt="Argan tree — natural source of our argan oil"
+             loading="eager" decoding="async">
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>100%</b><span>Pure argan oil</span></div>
+      <div class="stat"><b>4</b><span>Signature products</span></div>
+      <div class="stat"><b>Cold</b><span>Pressed process</span></div>
+      <div class="stat"><b>24h</b><span>Reply to enquiries</span></div>
+    </div>
+
+    <div class="grid g3" style="margin-top:44px">
+      <div class="card">
+        <svg class="ico" viewBox="0 0 100 120" aria-hidden="true"><use href="#drop"/></svg>
+        <h3>100% Pure Argan</h3>
+        <p>Cold-pressed and unrefined — no additives, no dilution, just the oil as nature made it.</p>
+      </div>
+      <div class="card">
+        <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#leaf"/></svg>
+        <h3>Natural Cosmetics</h3>
+        <p>Gentle formulas for skin and hair, created in small controlled batches.</p>
+      </div>
+      <div class="card">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-box"/></svg>
+        <h3>Reliable Delivery</h3>
+        <p>Careful packaging and shipping of cosmetic production orders, retail and wholesale.</p>
+      </div>
+    </div>
+
+    <div class="split">
+      <div>
+        <p class="eyebrow">Why argan oil</p>
+        <h2>One ingredient. Many benefits.</h2>
+        <p class="lead" style="margin-bottom:18px">
+          Argan oil is rich in vitamin E and essential fatty acids, which is why it has
+          been used for generations to care for skin, hair and nails.
+        </p>
+        <ul class="checklist">
+          <li><strong>Deeply nourishing</strong> — restores softness to dry skin.</li>
+          <li><strong>Non-greasy finish</strong> — absorbs quickly, no heavy film.</li>
+          <li><strong>Hair care</strong> — adds shine and helps reduce frizz.</li>
+          <li><strong>Nail strength</strong> — conditions cuticles and brittle nails.</li>
+          <li><strong>Naturally sourced</strong> — from sustainably harvested argan fruit.</li>
+        </ul>
+      </div>
+      <div class="hero-art">
+        <img src="tree.png" alt="Argan tree" loading="lazy">
+      </div>
+    </div>
+
+    <h2 class="section-title">What our customers say</h2>
+    <div class="grid g3" style="margin-top:22px">
+      <div class="quote">
+        <span class="mark">“</span>
+        <p>My skin feels softer after two weeks. The oil is light and absorbs fast — exactly what I needed.</p>
+        <div class="who">— Sarah M., retail customer</div>
+      </div>
+      <div class="quote">
+        <span class="mark">“</span>
+        <p>We ordered in bulk for our salon. Consistent quality, clean labels and fast delivery.</p>
+        <div class="who">— Nadia B., salon owner</div>
+      </div>
+      <div class="quote">
+        <span class="mark">“</span>
+        <p>Simple products, honest ingredients. The soap and shampoo are now part of my daily routine.</p>
+        <div class="who">— Youssef K., regular client</div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <h2>Ready to try pure argan care?</h2>
+      <p>Browse the range, or contact us for retail and wholesale orders.</p>
+      <button class="btn" data-tab="products">See the products</button>
+      <button class="btn alt" data-tab="contact">Request a quote</button>
+    </div>
+  </section>
+
+  <!-- ============ 2. ABOUT ============ -->
+  <section id="about" class="panel">
+    <p class="eyebrow">Who we are</p>
+    <h2>About ARGAN Cosmetic</h2>
+    <p class="lead">
+      ARGAN Cosmetic is a natural cosmetics brand built around one ingredient: argan oil.
+      We transform the fruit of the argan tree into oil and cosmetic products that are
+      simple, honest and effective — and we deliver them to customers and professionals.
+    </p>
+    <p class="lead" style="margin-top:-10px">
+      From the first pressing to the finished bottle, every step stays close to the source
+      and to the people who make it.
+    </p>
+
+    <div class="grid g3">
+      <div class="card">
+        <h3>Our Story</h3>
+        <p>Born from a love of Moroccan nature, our brand started with a single product —
+           pure argan oil — and grew into a full natural cosmetic line.</p>
+      </div>
+      <div class="card">
+        <h3>Our Values</h3>
+        <p>Purity, traceability and respect for the environment. We use what the tree gives,
+           and we give back by supporting sustainable harvesting.</p>
+      </div>
+      <div class="card">
+        <h3>Our Commitment</h3>
+        <p>Small batches, controlled quality and clear labels. What is written on the bottle
+           is exactly what is inside it.</p>
+      </div>
+    </div>
+
+    <div class="split">
+      <div>
+        <p class="eyebrow">Our mission</p>
+        <h2>Simple care, made honestly.</h2>
+        <p class="lead" style="margin-bottom:18px">
+          We believe natural cosmetics should be easy to understand. That is why we keep
+          our formulas short, our ingredient list clear and our production small.
+        </p>
+        <ul class="checklist">
+          <li><strong>Short formulas</strong> — only what the product really needs.</li>
+          <li><strong>Traceable sourcing</strong> — we know where the argan comes from.</li>
+          <li><strong>Small batches</strong> — freshness and consistency in every jar.</li>
+          <li><strong>Fair partnership</strong> — long-term relationships with our suppliers.</li>
+        </ul>
+      </div>
+      <div class="grid" style="gap:16px">
+        <div class="card">
+          <h3>Quality first</h3>
+          <p>Each batch is checked before packing — colour, texture, aroma and seal.</p>
+        </div>
+        <div class="card">
+          <h3>Respect for nature</h3>
+          <p>Recyclable packaging wherever possible, and no unnecessary plastic.</p>
+        </div>
+        <div class="card">
+          <h3>Close to our clients</h3>
+          <p>We answer questions directly, from product advice to delivery follow-up.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. PRODUCTS ============ -->
+  <section id="products" class="panel">
+    <p class="eyebrow">Our range</p>
+    <h2>Argan-based products</h2>
+    <p class="lead">
+      A short, focused range — each product built on pure argan oil and selected natural
+      ingredients.
+    </p>
+
+    <div class="grid g2">
+      <div class="card product">
+        <img src="pure-argan-oil.png" alt="Pure argan oil bottle" loading="lazy" width="150" height="150">
+        <h3>Pure Argan Oil</h3>
+        <p>100% cold-pressed. For face, hair and nails.</p>
+        <span class="tag">Best seller</span>
+      </div>
+
+      <div class="card product">
+        <img src="argan-face-cream.png" alt="Argan face cream jar" loading="lazy" width="150" height="150">
+        <h3>Argan Face Cream</h3>
+        <p>Light, nourishing daily care for soft skin.</p>
+        <span class="tag">Face care</span>
+      </div>
+
+      <div class="card product">
+        <img src="argan-hair-shampoo.png" alt="Argan hair shampoo bottle" loading="lazy" width="150" height="150">
+        <h3>Argan Hair Shampoo</h3>
+        <p>Gentle cleansing with natural shine.</p>
+        <span class="tag">Hair care</span>
+      </div>
+
+      <div class="card product">
+        <img src="argan-soap.png" alt="Argan oil soap bar" loading="lazy" width="150" height="150">
+        <h3>Argan Soap</h3>
+        <p>Handmade, soft and moisturising.</p>
+        <span class="tag">Body care</span>
+      </div>
+    </div>
+
+    <h2 class="section-title">What's inside</h2>
+    <p class="lead" style="margin-top:8px">
+      No long list of unfamiliar ingredients. Each product is built on a short, readable formula.
+    </p>
+    <div class="grid g3">
+      <div class="card">
+        <h3>Argan oil</h3>
+        <p>The base of every formula — cold-pressed, unrefined and rich in vitamin E.</p>
+      </div>
+      <div class="card">
+        <h3>Natural butters &amp; oils</h3>
+        <p>Selected plant oils that support hydration and a soft, comfortable texture.</p>
+      </div>
+      <div class="card">
+        <h3>Gentle emulsifiers</h3>
+        <p>Mild ingredients that keep creams and shampoos stable and pleasant to use.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Packaging &amp; formats</h2>
+    <div class="grid g3" style="margin-top:22px">
+      <div class="card">
+        <h3>Retail sizes</h3>
+        <p>Individual units for personal use — small bottles, jars and bars.</p>
+      </div>
+      <div class="card">
+        <h3>Professional sizes</h3>
+        <p>Larger formats for salons, spas and cosmetic professionals.</p>
+      </div>
+      <div class="card">
+        <h3>Private label</h3>
+        <p>Your brand on our formulas, with custom labels and volumes.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <p><strong>Professional &amp; bulk orders:</strong> custom formulas, private labelling
+      and volume pricing are available for resellers and cosmetic professionals.
+      <a href="#" data-tab="contact">Ask for a quote</a>.</p>
+    </div>
+  </section>
+
+  <!-- ============ 4. PRODUCTION & DELIVERY ============ -->
+  <section id="process" class="panel">
+    <p class="eyebrow">From tree to bottle</p>
+    <h2>Production &amp; delivery</h2>
+    <p class="lead">
+      Four clear steps, one standard: keep the oil pure and the product safe.
+    </p>
+
+    <div class="grid g3">
+      <div class="card step">
+        <div class="num">1</div>
+        <h3>Harvest</h3>
+        <p>Argan fruit is collected and dried naturally, then the kernels are carefully extracted.</p>
+      </div>
+      <div class="card step">
+        <div class="num">2</div>
+        <h3>Cold Pressing</h3>
+        <p>Kernels are pressed without heat, preserving the nutrients and the natural aroma.</p>
+      </div>
+      <div class="card step">
+        <div class="num">3</div>
+        <h3>Formulation</h3>
+        <p>Cosmetics are made in small, controlled batches with selected natural ingredients.</p>
+      </div>
+      <div class="card step">
+        <div class="num">4</div>
+        <h3>Delivery</h3>
+        <p>Products are packed with care and shipped to your address, retail or wholesale.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Quality control</h2>
+    <p class="lead" style="margin-top:8px">
+      Every batch goes through the same checks before it leaves our hands.
+    </p>
+    <div class="grid g3">
+      <div class="card">
+        <h3>Raw material check</h3>
+        <p>Oil is inspected for colour, clarity and aroma before formulation begins.</p>
+      </div>
+      <div class="card">
+        <h3>Batch control</h3>
+        <p>Each production batch is numbered and recorded for full traceability.</p>
+      </div>
+      <div class="card">
+        <h3>Final inspection</h3>
+        <p>Filled and sealed products are checked again before packing and shipping.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Delivery</h2>
+    <div class="grid g3" style="margin-top:22px">
+      <div class="card">
+        <h3>Careful packing</h3>
+        <p>Protective packaging for glass bottles and jars, so products arrive intact.</p>
+      </div>
+      <div class="card">
+        <h3>Retail &amp; wholesale</h3>
+        <p>Single orders for individuals, or pallet shipments for professionals.</p>
+      </div>
+      <div class="card">
+        <h3>Clear follow-up</h3>
+        <p>You receive confirmation and tracking information for every order.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <p><strong>Delivery information:</strong> we handle cosmetic production orders for both
+      retail and wholesale clients. Contact us for lead times, minimum quantities and
+      shipping rates to your region.</p>
+    </div>
+
+    <h2 class="section-title">Frequently asked questions</h2>
+    <div style="margin-top:22px">
+      <details>
+        <summary>How long does an order take?</summary>
+        <p>Retail orders are usually prepared within a few working days. Wholesale and
+        private-label orders depend on volume and are confirmed with a lead time when you order.</p>
+      </details>
+      <details>
+        <summary>Is the argan oil really 100% pure?</summary>
+        <p>Yes. Our pure argan oil is cold-pressed and unrefined, with no added oils or
+        fillers. Cosmetic products that combine argan with other ingredients are clearly
+        labelled as such.</p>
+      </details>
+      <details>
+        <summary>Do you offer private label production?</summary>
+        <p>We do. You can choose from our existing formulas, apply your own label and
+        select a packaging format. Minimum quantities apply.</p>
+      </details>
+      <details>
+        <summary>How should I store the products?</summary>
+        <p>Keep them away from direct sunlight and heat. Pure argan oil is best stored in
+        a cool, dark place with the cap closed.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ 5. CONTACT ============ -->
+  <section id="contact" class="panel">
+    <p class="eyebrow">Get in touch</p>
+    <h2>Contact us</h2>
+    <p class="lead">
+      Questions about our products, prices or delivery? Write to us — we answer quickly.
+    </p>
+
+    <div class="contact-grid">
+      <div>
+        <ul class="info-list">
+          <li>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-phone"/></svg>
+            <span>
+              <b>Phone</b>
+              <a href="tel:+18283416998">+1 (828) 341-6998</a>
+            </span>
+          </li>
+          <li>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-mail"/></svg>
+            <span>
+              <b>Email</b>
+              <a href="mailto:Catchme@argan.onl">Catchme@argan.onl</a>
+            </span>
+          </li>
+          <li>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-box"/></svg>
+            <span>
+              <b>Orders</b>
+              <span class="plain">Retail &amp; wholesale · worldwide shipping</span>
+            </span>
+          </li>
+          <li>
+            <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#leaf"/></svg>
+            <span>
+              <b>Response time</b>
+              <span class="plain">Usually within 24 hours, Monday to Saturday</span>
+            </span>
+          </li>
+        </ul>
+
+        <div class="note" style="margin-top:24px">
+          <p><strong>Wholesale enquiries:</strong> tell us your product, quantity and
+          destination country, and we will send you a price list and lead time.</p>
+        </div>
+      </div>
+
+      <form id="cform" novalidate>
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" placeholder="Full name" required>
+        </div>
+        <div class="field">
+          <label for="f-email">Your email</label>
+          <input id="f-email" name="email" type="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="f-msg">Message</label>
+          <textarea id="f-msg" name="msg" placeholder="Tell us what you need..." required></textarea>
+        </div>
+        <button class="btn" type="submit">Send message</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER (WHITE / SITE COLORS) ===== -->
+<footer>
+  <div class="fbrand">ARGAN COSMETIC</div>
+  <p>Pure argan oil &amp; natural cosmetics · production and delivery</p>
+  <p>
+    <a href="tel:+18283416998">+1 (828) 341-6998</a>
+    <span class="sep">|</span>
+    <a href="mailto:Catchme@argan.onl">Catchme@argan.onl</a>
+  </p>
+
+  <div class="fline">
+    © <span id="yr">2025</span> ARGAN Cosmetic. All rights reserved.
+  </div>
+</footer>
+
+<script>
+(function () {
+  var panels = document.querySelectorAll('.panel');
+  var navBtns = document.querySelectorAll('nav [data-tab]');
+
+  function show(id) {
+    var found = false;
+    for (var i = 0; i < panels.length; i++) {
+      var on = panels[i].id === id;
+      panels[i].classList.toggle('active', on);
+      if (on) found = true;
+    }
+    if (!found) return show('home');
+
+    for (var j = 0; j < navBtns.length; j++) {
+      navBtns[j].setAttribute('aria-selected', navBtns[j].dataset.tab === id);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+  }
+
+  var triggers = document.querySelectorAll('[data-tab]');
+  for (var k = 0; k < triggers.length; k++) {
+    triggers[k].addEventListener('click', function (e) {
+      e.preventDefault();
+      show(this.dataset.tab);
+    });
+  }
+
+  var start = (location.hash || '').replace('#', '');
+  show(document.getElementById(start) ? start : 'home');
+
+  var form = document.getElementById('cform');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = form.elements['name'].value.trim();
+    var mail = form.elements['email'].value.trim();
+    var msg  = form.elements['msg'].value.trim();
+
+    if (!name || !mail || !msg) { alert('Please fill in all fields.'); return; }
+
+    var body = 'Name: ' + name + '\nEmail: ' + mail + '\n\n' + msg;
+    window.location.href = 'mailto:Catchme@argan.onl'
+      + '?subject=' + encodeURIComponent('Website enquiry from ' + name)
+      + '&body=' + encodeURIComponent(body);
+  });
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
